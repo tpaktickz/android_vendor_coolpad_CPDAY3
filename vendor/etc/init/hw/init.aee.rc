@@ -1,0 +1,24 @@
+on post-fs-data
+
+    mkdir /data/vendor/aee_exp 0775 root root
+    mkdir /data/vendor/dumpsys 0775 system system
+    mkdir /data/vendor/core 0775 system system
+    mkdir /data/vendor/tombstones 0775 system system
+
+on post-fs
+    start aee_aedv
+    start aee_aedv64
+
+on property:sys.boot_completed=1
+    setprop persist.vendor.aeev.log.status 1
+
+# @{ freeme.lilonglong, 20220127. config aee dump on beta version
+on init && property:ro.freeme.aee_db_dump=1
+    setprop ro.vendor.aee.enforcing no
+    setprop persist.vendor.aeev.core.dump enable
+    setprop persist.vendor.aeev.core.direct enable
+    setprop persist.vendor.mtk.aee.mode 3
+    setprop persist.vendor.mtk.aeev.mode 3
+    setprop persist.vendor.mtk.aee.filter 0
+    setprop persist.vendor.anr.dumpthr 1
+# @}

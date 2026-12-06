@@ -62,3 +62,11 @@ as described above. Making the device enforcing is still work in progress.
 
 - Coolpad / MTK for the stock vendor blobs.
 - LineageOS for the build system and the MT6768 common trees used as reference.
+
+## Partition contents
+
+`vendor/` contains the **complete modified vendor partition contents**
+(1,501 files, ~386 MiB), not a filesystem image.  It is the direct result of
+flashing the bring-up vendor image.  Git does not preserve SELinux xattrs, so
+after checking it out run `scripts/add-vendor-libs.sh` (or set every file to
+`u:object_r:vendor_file:s0`) before building an image.

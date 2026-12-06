@@ -1,0 +1,189 @@
+// Configuration options
+{
+  "nvram": [
+    /* Order is Important! */
+    { "key": "device.flag.uuid", "length": 36 },
+    { "key": "sensor.cali.proximity", "length": 28 },
+    { "key": "device.reliability.uncompleted_completed", "length": 2 },
+    { "key": "device.srpormd.a", "length": 8 },
+    { "key": "device.srpormd.f", "length": 8 },
+    { "key": "device.srparmd.t", "length": 4 },
+    { "key": "device.new.nmeowdel", "length": 32 },
+    { "key": "device.bootanim.indicator", "length": 1 },
+    { "key": "device.factory.result", "length": 256 },
+    { "key": "device.new.nberwand", "length": 32 },
+    { "key": "device.new.ncepwu", "length": 32 },
+    { "key": "device.new.nneawme", "length": 32 },
+    { "key": "device.new.ndepwi", "length": 32 },
+    { "key": "camera0.interpol.value", "length" : 32 },
+    { "key": "camera1.interpol.value", "length" : 32 },
+    { "key": "device.new.nseiwze", "length": 32 },
+    { "key": "device.new.nneewt", "length" : 1 },
+    { "key": "device.new.nveewrsion", "length" : 8 },
+    { "key": "device.new.nbeawttery", "length": 4 },
+    { "key": "sales.active.time", "length": 32 }
+  ],
+  "dev-init": [
+    /* Order is *NOT* Important. */
+    /*
+    { // <template>
+      "key": "<key>",
+      "bootable": "<false|true|system_property>",
+      "type": "<int/long/string>",
+      "node": "<kernel/node/to/write>|property:<...>|specific:[...]>|<none>",
+      "persistent": "<nvram:<...>|[''|property:<...>]|specific:[...]>",
+      ["default": "<system_property>"],
+      ["extra": "plain text"]
+    },
+    */
+    { // sensor proximity calibration data restore
+      "key": "ssr.proximity.cali",
+      "bootable": "ro.vendor.freeme.hw_sensor_proximity",
+      "type": "string",
+      "node": "/sys/bus/platform/drivers/als_ps/config",
+      "persistent": "nvram:sensor.cali.proximity"
+    },
+    { // touch-panel glove mode
+      "key": "tp.glove.enable",
+      "bootable": "ro.vendor.freeme.tp_glove_support",
+      "type": "int",
+      "node": "/sys/class/syna/glvmode",
+      "persistent": "property:persist.vendor.freeme.glove.enable"
+    },
+    { // sensor gesture generic mode
+      "key": "ssr.gesture.generic",
+      "bootable": "false",
+      "type": "int",
+      "node": "/sys/class/tmg3993/tpmode",
+      "persistent": "property:persist.vendor.freeme.gesture.generic"
+    },
+    { // wifi mac address generator
+      "key": "wifi.mac_address.generator",
+      "bootable": "ro.vendor.freeme.auto_generate_mac",
+      "type": "string",
+      "node": "<none>",
+      "persistent": "specific:"
+    },
+    {
+      "key": "device.srpormd.a",
+      "bootable": "ro.vendor.external.nreowm_nreawm",
+      "type": "long",
+      "node": "/sys/class/srpormd/srpormd_a",
+      "persistent": "nvram:device.srpormd.a"
+    },
+    {
+      "key": "device.srpormd.f",
+      "bootable": "ro.vendor.external.nreowm_nreawm",
+      "type": "long",
+      "node": "/sys/class/srpormd/srpormd_f",
+      "persistent": "nvram:device.srpormd.f"
+    },
+    {
+      "key": "device.srparmd.t",
+      "bootable": "ro.vendor.external.nreowm_nreawm",
+      "type": "int",
+      "node": "/sys/class/srparmd/srparmd_t",
+      "persistent": "nvram:device.srparmd.t"
+    },
+    {
+      "key": "device.new.nmeowdel",
+      "bootable": "ro.vendor.external.nmeowdel",
+      "type": "string",
+      "node": "property:persist.vendor.external.nmeowdel",
+      "persistent": "nvram:device.new.nmeowdel",
+      "default": "ro.product.model"
+    },
+    {
+      "key": "device.bootanim.indicator",
+      "bootable": "ro.vendor.external.nbeowot",
+      "type": "int",
+      "node": "/sys/power/custom_changelogo",
+      "persistent": "nvram:device.bootanim.indicator",
+      "default": "ro.vendor.external.default.nbeowot"
+    },
+    {
+      "key": "device.new.nberwand",
+      "bootable": "ro.vendor.external.nberwand",
+      "type": "string",
+      "node": "property:persist.vendor.external.nberwand",
+      "persistent": "nvram:device.new.nberwand",
+      "default": "ro.product.brand"
+    },
+    {
+      "key": "device.new.ncepwu",
+      "bootable": "ro.vendor.external.ncepwu",
+      "type": "string",
+      "node": "property:persist.vendor.external.ncepwu",
+      "persistent": "nvram:device.new.ncepwu",
+      "default": "ro.vendor.external.cpu"
+    },
+    {
+      "key": "device.new.nneawme",
+      "bootable": "ro.vendor.external.nneawme",
+      "type": "string",
+      "node": "property:persist.vendor.external.nneawme",
+      "persistent": "nvram:device.new.nneawme"
+    },
+    {
+      "key": "device.new.ndepwi",
+      "bootable": "ro.vendor.external.ndepwi",
+      "type": "string",
+      "node": "property:persist.vendor.external.ndepwi",
+      "persistent": "nvram:device.new.ndepwi",
+      "default": "ro.vendor.external.dpi"
+    },
+    {
+      "key": "camera0.interpol.value",
+      "bootable": "ro.vendor.external.camera.interpol",
+      "type": "string",
+      "node": "property:persist.vendor.freeme.camera0.interpol",
+      "persistent": "nvram:camera0.interpol.value"
+    },
+    {
+      "key": "camera1.interpol.value",
+      "bootable": "ro.vendor.external.camera.interpol",
+      "type": "string",
+      "node": "property:persist.vendor.freeme.camera1.interpol",
+      "persistent": "nvram:camera1.interpol.value"
+    },
+    {
+      "key": "device.new.nseiwze",
+      "bootable": "ro.vendor.external.nseiwze",
+      "type": "string",
+      "node": "property:persist.vendor.external.nseiwze",
+      "persistent": "nvram:device.new.nseiwze",
+      "default": "ro.vendor.external.screen.size"
+    },
+    {
+      "key": "device.new.nneewt",
+      "bootable": "ro.vendor.external.nneewt",
+      "type": "int",
+      "node": "property:persist.vendor.external.nneewt",
+      "persistent": "nvram:device.new.nneewt",
+      "default": "ro.product.network"
+    },
+    {
+      "key": "device.new.nveewrsion",
+      "bootable": "ro.vendor.external.nveewrsion",
+      "type": "string",
+      "node": "property:persist.vendor.external.nveewrsion",
+      "persistent": "nvram:device.new.nveewrsion",
+      "default": "ro.vendor.external.android_version"
+    },
+    {
+      "key": "device.new.nbeawttery",
+      "bootable": "ro.vendor.external.nbeawttery",
+      "type": "int",
+      "node": "property:persist.vendor.external.nbeawttery",
+      "persistent": "nvram:device.new.nbeawttery",
+      "default": "ro.vendor.external.battery"
+    },
+   { // Sales Active Time
+      "key": "sales.active.time",
+      "bootable": "false",
+      "type": "string",
+      "node": "<none>",
+      "persistent": "nvram:sales.active.time"
+    }
+  ]
+}
