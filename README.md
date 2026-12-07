@@ -70,3 +70,43 @@ as described above. Making the device enforcing is still work in progress.
 flashing the bring-up vendor image.  Git does not preserve SELinux xattrs, so
 after checking it out run `scripts/add-vendor-libs.sh` (or set every file to
 `u:object_r:vendor_file:s0`) before building an image.
+
+---
+
+# LineageOS 24 (Android 17) vendor changes
+
+The same vendor partition, reworked so it can be used with the unofficial
+LineageOS 24 (Android 17, SDK 37) system image on top of the 4.14 kernel.
+
+## What changed for LOS 24
+
+1. **Still 512 MiB ext4.** The repacked vendor image grew with the extra
+   libraries below, so `flash.sh` must run
+   `fastboot resize-logical-partition vendor_a 536870912` before flashing.
+2. **SELinux policy is now split-compiled at boot against the LOS 24
+   platform policy (mapping version 30.0), which is exactly what the stock
+   vendor declares:**
+   - `etc/selinux/plat_sepolicy_vers.txt` = `30.0`;
+   - the stock `precompiled_sepolicy` and its four
+     `*.sha256` files are **removed** so init falls back to compiling the
+     split policy (LOS 24 ships `30.0.cil` under
+     `/system/etc/selinux/mapping`, so the version is resolvable);
+   - `etc/selinux/vendor_sepolicy.cil` is the *stock* CIL (all 313
+     `(genfscon ...)` rules kept) — unlike the LOS 18.1 case they compile
+     fine together with the LOS 24 platform policy.
+3. **fstab rewritten for EROFS system + F2FS userdata, no AVB:**
+   - `system /system erofs ro wait,slotselect,logical,first_stage_mount`
+   - `userdata ... f2fs ... wait,check,formattable,quota,latemount`
+     (the stock `resize`, `reservedsize=128m`, `encryptable=footer` flags are
+     dropped — Android 17's libfstab rejects `encryptable`);
+   - `avb` / `avb_keys` removed from the vendor / product / vbmeta_system
+     entries.
+4. **VNDK interface libraries copied in.** Android 17 does not ship the old
+   VNDK 30 APEX, so the stock Android 11 vendor HALs would fail to link. Every
+   `android.hardware.*@*.so` (and the transitive closure) that the vendor
+   binaries need is copied from the stock system's
+   `system/apex/com.android.vndk.current` / `com.android.neuralnetworks` into
+   `/vendor/lib` and `/vendor/lib64`. `scripts/add-vendor-libs.sh` computes the
+   set transitively and iterates to a fixed point; the concrete run added 57
+   libraries in both 32- and 64-bit variants (radio, wifi, camera, thermal,
+   bluetooth, neuralnetworks, curl, ...).
