@@ -1,7 +1,11 @@
 #
 # ADDITIONAL VENDOR DEFAULT PROPERTIES
 #
-ro.vndk.version=30
+# CPDAY3: Android 17 has no com.android.vndk.v30 APEX. Leaving ro.vndk.version
+# unset makes linkerconfig use the vndk-in-system model: vendor links against the
+# system LLNDK (libc, libm, liblog, libbinder_ndk, ...) plus the VNDK interface
+# libraries we bundle in /vendor/lib{64}. Setting =30 aborts linkerconfig and
+# leaves no /linkerconfig/default/ld.config.txt, breaking every vendor HAL.
 ro.sf.lcd_density=240
 ro.sf.lcd_width=540
 ro.sf.lcd_height=1200
