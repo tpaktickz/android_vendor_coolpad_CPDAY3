@@ -128,3 +128,13 @@ for root, dirs, files in os.walk(ven):
             pass
 print('add-vendor-libs: labelled %d unlabelled files' % n)
 PY
+
+# 5. Drop ro.vndk.version from default.prop. Android 17 has no
+#    com.android.vndk.v30 APEX; if the property is present linkerconfig aborts
+#    (no /linkerconfig/default/ld.config.txt) and every vendor HAL fails to
+#    link. With it unset, linkerconfig uses the vndk-in-system model and links
+#    the vendor default namespace against the system LLNDK.
+if [ -f "$VEN/default.prop" ] && grep -q '^ro\.vndk\.version=' "$VEN/default.prop"; then
+    sed -i '/^ro\.vndk\.version=/d' "$VEN/default.prop"
+    echo "add-vendor-libs: removed ro.vndk.version from default.prop"
+fi
